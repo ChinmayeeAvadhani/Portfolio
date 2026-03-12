@@ -20,11 +20,11 @@ function initNeuralNetwork() {
         nodeSpeed: 0.5,
         mouseConnectionDistance: 250, // Distance for mouse connections
         colors: {
-            node: 'rgba(56, 189, 248, 0.8)', // Sky Blue
+            node: 'rgba(255, 255, 255, 0.8)', // Sky Blue
             nodePurple: 'rgba(129, 140, 248, 0.8)', // Indigo
-            connection: 'rgba(56, 189, 248, 0.15)',
+            connection: 'rgba(255, 255, 255, 0.08)',
             connectionPurple: 'rgba(129, 140, 248, 0.15)',
-            mouseConnection: 'rgba(56, 189, 248, 0.4)' // Brighter for mouse connections
+            mouseConnection: 'rgba(255, 255, 255, 0.22)' // Brighter for mouse connections
         }
     };
 
@@ -124,7 +124,7 @@ function initNeuralNetwork() {
 
                     // Use cyan or purple based on node colors
                     const connectionColor = nodes[i].isCyan && nodes[j].isCyan
-                        ? `rgba(56, 189, 248, ${opacity * 0.15})`
+                        ? `rgba(255, 255, 255, ${opacity * 0.15})`
                         : `rgba(129, 140, 248, ${opacity * 0.15})`;
 
                     ctx.beginPath();
@@ -156,7 +156,7 @@ function initNeuralNetwork() {
 
                 // Brighter connection to mouse
                 const connectionColor = node.isCyan
-                    ? `rgba(56, 189, 248, ${opacity * 0.6})`
+                    ? `rgba(255, 255, 255, ${opacity * 0.6})`
                     : `rgba(129, 140, 248, ${opacity * 0.6})`;
 
                 ctx.beginPath();
@@ -177,9 +177,9 @@ function initNeuralNetwork() {
         // Draw a glowing cursor point
         ctx.beginPath();
         ctx.arc(mouseX, mouseY, 5, 0, Math.PI * 2);
-        ctx.fillStyle = 'rgba(56, 189, 248, 0.8)';
+        ctx.fillStyle = 'rgba(255, 255, 255, 0.8)';
         ctx.shadowBlur = 20;
-        ctx.shadowColor = 'rgba(56, 189, 248, 1)';
+        ctx.shadowColor = 'rgba(255, 255, 255, 1)';
         ctx.fill();
         ctx.shadowBlur = 0;
     }

@@ -57,9 +57,9 @@ class Welcome3D {
         // Large wireframe icosahedron for developer/tech vibes
         const geometry = new THREE.IcosahedronGeometry(5, 0);
         const material = new THREE.MeshPhongMaterial({
-            color: 0x00ffff,
+            color: 0xffffff,
             wireframe: true,
-            emissive: 0x00ffff,
+            emissive: 0xffffff,
             emissiveIntensity: 0.5,
             transparent: true,
             opacity: 0.9
@@ -76,11 +76,11 @@ class Welcome3D {
         this.scene.add(ambientLight);
 
         // Point lights for dramatic effect
-        const light1 = new THREE.PointLight(0x00ffff, 1, 100);
+        const light1 = new THREE.PointLight(0xffffff, 1, 100);
         light1.position.set(10, 10, 10);
         this.scene.add(light1);
 
-        const light2 = new THREE.PointLight(0xb026ff, 1, 100);
+        const light2 = new THREE.PointLight(0x888888, 1, 100);
         light2.position.set(-10, -10, 10);
         this.scene.add(light2);
     }
@@ -146,8 +146,8 @@ class Welcome3D {
             const fragmentGeometry = new THREE.ConeGeometry(sizeX, sizeY, 3);
 
             const fragmentMaterial = new THREE.MeshPhongMaterial({
-                color: Math.random() > 0.5 ? 0x00ffff : 0xb026ff,
-                emissive: Math.random() > 0.5 ? 0x00ffff : 0xb026ff,
+                color: Math.random() > 0.5 ? 0xffffff : 0x888888,
+                emissive: Math.random() > 0.5 ? 0xffffff : 0x888888,
                 emissiveIntensity: 0.5,
                 transparent: true,
                 opacity: 0.9,

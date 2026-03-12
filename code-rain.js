@@ -15,8 +15,8 @@ function initCodeRain() {
         fontSize: 16,
         characters: 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789@#$%^&*()_+-=[]{}|;:,.<>?/~`ｦｱｳｴｵｶｷｸｹｺｻｼｽｾｿﾀﾁﾂﾃﾄﾅﾆﾇﾈﾉﾊﾋﾌﾍﾎﾏﾐﾑﾒﾓﾔﾕﾖﾗﾘﾙﾚﾛﾜﾝ',
         colors: {
-            primary: '#38bdf8',      // Sky Blue
-            secondary: '#818cf8',    // Indigo
+            primary: '#ffffff',      // Sky Blue
+            secondary: '#cccccc',    // Indigo
             fade: 'rgba(0, 0, 0, 0.05)'
         },
         speed: {

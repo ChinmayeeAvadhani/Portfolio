@@ -288,6 +288,52 @@ function initWelcomeScreen() {
 
 
 // ===================================
+// STICKY NAV & SCROLL-TO-TOP
+// ===================================
+
+function initStickyNav() {
+    const nav = document.getElementById('stickyNav');
+    const scrollBtn = document.getElementById('scrollTopBtn');
+    const sections = document.querySelectorAll('section[id], div[id]');
+    const navLinks = document.querySelectorAll('.nav-links a');
+
+    if (scrollBtn) {
+        scrollBtn.addEventListener('click', () => {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+    }
+
+    window.addEventListener('scroll', () => {
+        const scrollY = window.scrollY;
+
+        // Show/hide nav after hero
+        if (nav) {
+            nav.classList.toggle('visible', scrollY > 300);
+        }
+
+        // Show/hide scroll-to-top
+        if (scrollBtn) {
+            scrollBtn.classList.toggle('visible', scrollY > 500);
+        }
+
+        // Active link highlighting
+        let current = '';
+        sections.forEach(section => {
+            if (scrollY >= section.offsetTop - 120) {
+                current = section.getAttribute('id');
+            }
+        });
+
+        navLinks.forEach(link => {
+            link.classList.remove('active');
+            if (link.getAttribute('href') === '#' + current) {
+                link.classList.add('active');
+            }
+        });
+    });
+}
+
+// ===================================
 // INITIALIZE ALL FEATURES
 // ===================================
 
@@ -299,8 +345,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // Initialize neural network background
     initNeuralNetwork();
-
-
 
     // Initialize smooth scrolling
     initSmoothScroll();
@@ -314,14 +358,14 @@ document.addEventListener('DOMContentLoaded', () => {
     // Enhance glitch effect
     enhanceGlitchEffect();
 
-    // Initialize cursor trail (optional - can be disabled if too distracting)
-    // initCursorTrail();
-
     // Initialize typing effect
     initTypingEffect();
 
     // Initialize interactive project cards
     initProjectCards();
+
+    // Initialize sticky nav and scroll-to-top
+    initStickyNav();
 
     console.log('🚀 Portfolio initialized successfully!');
 });
@@ -342,8 +386,3 @@ function debounce(func, wait) {
         timeout = setTimeout(later, wait);
     };
 }
-
-// Optimize scroll event listeners
-window.addEventListener('scroll', debounce(() => {
-    // Add any scroll-based optimizations here
-}, 10));
